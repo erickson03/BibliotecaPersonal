@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ProyectoFinal_BibliotecaPersonal.Views.AddBookPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Libro"
+    BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="22,24" Spacing="16">
+
+                <Label
+                    Text="MI COLECCIÓN"
+                    FontSize="11"
+                    FontAttributes="Bold"
+                    CharacterSpacing="2"
+                    TextColor="{AppThemeBinding Light={StaticResource LightSecondary}, Dark={StaticResource DarkSecondary}}" />
+
+                <Label
+                    Text="{Binding PageTitle}"
+                    Style="{StaticResource TitleStyle}" />
+
+                <Label
+                    Text="Completa la información para mantener tu biblioteca organizada."
+                    FontSize="13"
+                    TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, Dark={StaticResource DarkSecondaryText}}" />
+
+                <Frame Style="{StaticResource CardStyle}">
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label
+                            Text="Información del libro"
+                            Style="{StaticResource SubtitleStyle}" />
+
+                        <Label Text="Título *" Style="{StaticResource CaptionStyle}" />
+                        <Entry
+                            Placeholder="Ej. Cien años de soledad"
+                            Text="{Binding Title}"
+                            MaxLength="200"
+                            Style="{StaticResource StandardEntryStyle}" />
+
+                        <Label Text="Autor *" Style="{StaticResource CaptionStyle}" />
+                        <Entry
+                            Placeholder="Nombre del autor"
+                            Text="{Binding Author}"
+                            MaxLength="100"
+                            Style="{StaticResource StandardEntryStyle}" />
+
+                        <Label Text="ISBN" Style="{StaticResource CaptionStyle}" />
+                        <Entry
+                            Placeholder="Código ISBN"
+                            Text="{Binding Isbn}"
+                            Keyboard="Numeric"
+                            MaxLength="20"
+                            Style="{StaticResource StandardEntryStyle}" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="Año de publicación"
+                                    Style="{StaticResource CaptionStyle}" />
+                                <Entry
+                                    Text="{Binding Year, Mode=TwoWay}"
+                                    Keyboard="Numeric"
+                                    Style="{StaticResource StandardEntryStyle}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label
+                                    Text="Páginas"
+                                    Style="{StaticResource CaptionStyle}" />
+                                <Entry
+                                    Text="{Binding Pages, Mode=TwoWay}"
+                                    Keyboard="Numeric"
+                                    Placeholder="0"
+                                    Style="{StaticResource StandardEntryStyle}" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                        <Label Text="Género literario" Style="{StaticResource CaptionStyle}" />
+                        <Entry
+                            Placeholder="Ej. Novela, ciencia ficción..."
+                            Text="{Binding Genre}"
+                            MaxLength="50"
+                            Style="{StaticResource StandardEntryStyle}" />
+
+                        <Label Text="URL de la portada" Style="{StaticResource CaptionStyle}" />
+                        <Entry
+                            Placeholder="https://..."
+                            Text="{Binding CoverUrl}"
+                            Keyboard="Url"
+                            MaxLength="500"
+                            Style="{StaticResource StandardEntryStyle}" />
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardStyle}">
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label
+                            Text="Seguimiento de lectura"
+                            Style="{StaticResource SubtitleStyle}" />
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Label
+                                Text="¿Ya leíste este libro?"
+                                FontSize="14"
+                                VerticalOptions="Center"
+                                TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+
+                            <CheckBox
+                                Grid.Column="1"
+                                IsChecked="{Binding IsRead, Mode=TwoWay}"
+                                Color="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+
+                        </Grid>
+
+                        <Label
+                            Text="{Binding Rating, StringFormat='Tu valoración: {0}/5'}"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+
+                        <Slider
+                            Minimum="1"
+                            Maximum="5"
+                            Value="{Binding Rating, Mode=TwoWay}"
+                            ThumbColor="{AppThemeBinding Light=#8B4513, Dark=#CD853F}"
+                            MinimumTrackColor="{AppThemeBinding Light=#8B4513, Dark=#CD853F}"
+                            MaximumTrackColor="{AppThemeBinding Light=#E8DCCB, Dark=#574633}" />
+
+                        <Label
+                            Text="1 = No me gustó     5 = Excelente"
+                            Style="{StaticResource CaptionStyle}" />
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardStyle}">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="Notas personales"
+                            Style="{StaticResource SubtitleStyle}" />
+
+                        <Editor
+                            Text="{Binding Notes}"
+                            Placeholder="Escribe comentarios, ideas o frases que quieras recordar..."
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="110"
+                            MaxLength="1000"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                            TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
+                            PlaceholderColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, Dark={StaticResource DarkSecondaryText}}" />
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    IsVisible="{Binding HasError}"
+                    TextColor="Red"
+                    FontSize="13" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="20,12"
+            Spacing="10"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <Button
+                    Text="Cancelar"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding CancelCommand}" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="Guardar libro"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding SaveBookCommand}" />
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ProyectoFinal_BibliotecaPersonal.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    FlyoutBehavior="Flyout"
+    Shell.NavBarIsVisible="True"
+    Shell.BackgroundColor="{AppThemeBinding Light=#FAF0E6, Dark=#2C2416}"
+    Shell.ForegroundColor="{AppThemeBinding Light=#30251E, Dark=#FFF4E5}"
+    Shell.TitleColor="{AppThemeBinding Light=#30251E, Dark=#FFF4E5}">
+</Shell>

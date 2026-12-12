@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ProyectoFinal_BibliotecaPersonal.Views.LibraryPage"
+    x:Name="LibraryPageRoot"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Mi biblioteca"
+    BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ENCABEZADO -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="22,24,22,12"
+            Spacing="8">
+
+            <Label
+                Text="BIBLIOTECA PERSONAL"
+                FontSize="11"
+                FontAttributes="Bold"
+                CharacterSpacing="2"
+                TextColor="{AppThemeBinding Light={StaticResource LightSecondary}, Dark={StaticResource DarkSecondary}}" />
+
+            <Label
+                Text="Tu mundo de lecturas."
+                Style="{StaticResource TitleStyle}" />
+
+            <Label
+                Text="Organiza tus libros y lleva el control de tu progreso."
+                FontSize="13"
+                TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, Dark={StaticResource DarkSecondaryText}}" />
+
+            <!-- RESUMEN -->
+            <Frame
+                Style="{StaticResource CardStyle}"
+                Padding="16"
+                Margin="0,12,0,4">
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                    <VerticalStackLayout Spacing="3">
+                        <Label
+                            Text="Libros registrados"
+                            Style="{StaticResource CaptionStyle}" />
+
+                        <Label
+                            Text="{Binding TotalBooksCount}"
+                            FontSize="25"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label
+                            Text="En esta vista"
+                            Style="{StaticResource CaptionStyle}" />
+
+                        <Label
+                            Text="{Binding VisibleBooksCount}"
+                            FontSize="25"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Frame>
+
+            <!-- BÚSQUEDA -->
+            <SearchBar
+                Placeholder="Buscar por título o autor..."
+                Text="{Binding SearchText}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                CancelButtonColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}"
+                TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"
+                PlaceholderColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, Dark={StaticResource DarkSecondaryText}}" />
+
+            <!-- FILTROS -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="Estado"
+                        Style="{StaticResource CaptionStyle}" />
+
+                    <Picker
+                        Title="Todos"
+                        SelectedItem="{Binding SelectedStatus}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}">
+                        <Picker.Items>
+                            <x:String>Todos</x:String>
+                            <x:String>Leídos</x:String>
+                            <x:String>Pendientes</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label
+                        Text="Género"
+                        Style="{StaticResource CaptionStyle}" />
+
+                    <Picker
+                        Title="Todos"
+                        ItemsSource="{Binding Genres}"
+                        SelectedItem="{Binding SelectedGenre}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- ACCIONES -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+
+                <Label
+                    Text="Mis libros"
+                    Style="{StaticResource SubtitleStyle}"
+                    VerticalOptions="Center" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="+ Agregar"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding AddBookCommand}"
+                    Padding="15,9"
+                    FontSize="12" />
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <!-- LISTA DE LIBROS -->
+        <Grid Grid.Row="1" Padding="22,4,22,16">
+
+            <CollectionView
+                ItemsSource="{Binding Books}"
+                SelectionMode="None"
+                ItemSizingStrategy="MeasureAllItems">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        Padding="20,45"
+                        Spacing="10"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="📚"
+                            FontSize="42"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Tu biblioteca está esperando."
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+
+                        <Label
+                            Text="Agrega tu primer libro o cambia los filtros."
+                            FontSize="13"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, Dark={StaticResource DarkSecondaryText}}" />
+
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Frame
+                            Style="{StaticResource CardStyle}"
+                            Margin="0,5,0,9"
+                            Padding="12">
+
+                            <Grid ColumnDefinitions="90,*" ColumnSpacing="14">
+
+                                <Image
+                                    Grid.Column="0"
+                                    Source="{Binding CoverUrl}"
+                                    Aspect="AspectFill"
+                                    HeightRequest="125"
+                                    WidthRequest="90" />
+
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="5">
+
+                                    <Label
+                                        Text="{Binding Title}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="2"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+
+                                    <Label
+                                        Text="{Binding Author}"
+                                        FontSize="12"
+                                        LineBreakMode="TailTruncation"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, Dark={StaticResource DarkSecondaryText}}" />
+
+                                    <Label
+                                        Text="{Binding Genre}"
+                                        FontSize="11"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+
+                                    <!-- ESTADO DE LECTURA -->
+                                    <Label
+                                        Text="Pendiente"
+                                        FontSize="11"
+                                        FontAttributes="Bold"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightSecondaryText}, Dark={StaticResource DarkSecondaryText}}">
+
+                                        <Label.Triggers>
+                                            <DataTrigger
+                                                TargetType="Label"
+                                                Binding="{Binding IsRead}"
+                                                Value="True">
+
+                                                <Setter
+                                                    Property="Text"
+                                                    Value="Leído" />
+
+                                                <Setter
+                                                    Property="TextColor"
+                                                    Value="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}" />
+
+                                            </DataTrigger>
+                                        </Label.Triggers>
+
+                                    </Label>
+
+                                    <!-- BOTONES -->
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+
+                                        <Button
+                                            Text="Ver detalles"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            FontSize="11"
+                                            Padding="10,7"
+                                            Command="{Binding Source={x:Reference LibraryPageRoot}, Path=BindingContext.OpenBookCommand}"
+                                            CommandParameter="{Binding .}" />
+
+                                        <Button
+                                            Grid.Column="1"
+                                            Text="Eliminar"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            FontSize="10"
+                                            Padding="9,7"
+                                            Command="{Binding Source={x:Reference LibraryPageRoot}, Path=BindingContext.DeleteBookCommand}"
+                                            CommandParameter="{Binding .}" />
+
+                                    </Grid>
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Frame>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <!-- CARGA -->
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{AppThemeBinding Light={StaticResource LightPrimary}, Dark={StaticResource DarkPrimary}}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

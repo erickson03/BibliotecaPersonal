@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="ProyectoFinal_BibliotecaPersonal.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+	<Application.Resources>
+		<ResourceDictionary>
+
+			<!-- PALETA DE COLORES: MODO CLARO -->
+			<Color x:Key="LightPrimary">#8B4513</Color>
+			<Color x:Key="LightSecondary">#D2691E</Color>
+			<Color x:Key="LightBackground">#FAF0E6</Color>
+			<Color x:Key="LightSurface">#FFF8DC</Color>
+			<Color x:Key="LightText">#30251E</Color>
+			<Color x:Key="LightSecondaryText">#796B60</Color>
+			<Color x:Key="LightBorder">#E8DCCB</Color>
+
+			<!-- PALETA DE COLORES: MODO OSCURO -->
+			<Color x:Key="DarkPrimary">#CD853F</Color>
+			<Color x:Key="DarkSecondary">#DEB887</Color>
+			<Color x:Key="DarkBackground">#2C2416</Color>
+			<Color x:Key="DarkSurface">#3D3020</Color>
+			<Color x:Key="DarkText">#FFF4E5</Color>
+			<Color x:Key="DarkSecondaryText">#C5B49F</Color>
+			<Color x:Key="DarkBorder">#574633</Color>
+
+			<!-- ESTILO 1: TÍTULOS PRINCIPALES -->
+			<Style x:Key="TitleStyle" TargetType="Label">
+				<Setter Property="FontSize" Value="28" />
+				<Setter Property="FontAttributes" Value="Bold" />
+				<Setter Property="FontFamily" Value="OpenSansSemibold" />
+				<Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource LightText},
+                                                Dark={StaticResource DarkText}}" />
+				<Setter Property="LineBreakMode" Value="WordWrap" />
+			</Style>
+
+			<!-- ESTILO 2: SUBTÍTULOS -->
+			<Style x:Key="SubtitleStyle" TargetType="Label">
+				<Setter Property="FontSize" Value="20" />
+				<Setter Property="FontAttributes" Value="Bold" />
+				<Setter Property="FontFamily" Value="OpenSansSemibold" />
+				<Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource LightPrimary},
+                                                Dark={StaticResource DarkPrimary}}" />
+			</Style>
+
+			<!-- ESTILO 3: TEXTOS SECUNDARIOS -->
+			<Style x:Key="CaptionStyle" TargetType="Label">
+				<Setter Property="FontSize" Value="12" />
+				<Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource LightSecondaryText},
+                                                Dark={StaticResource DarkSecondaryText}}" />
+			</Style>
+
+			<!-- ESTILO 4: TARJETAS -->
+			<Style x:Key="CardStyle" TargetType="Frame">
+				<Setter Property="Padding" Value="16" />
+				<Setter Property="CornerRadius" Value="18" />
+				<Setter Property="HasShadow" Value="True" />
+				<Setter Property="BorderColor"
+                        Value="{AppThemeBinding Light={StaticResource LightBorder},
+                                                Dark={StaticResource DarkBorder}}" />
+				<Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource LightSurface},
+                                                Dark={StaticResource DarkSurface}}" />
+			</Style>
+
+			<!-- ESTILO 5: BOTÓN PRINCIPAL -->
+			<Style x:Key="PrimaryButtonStyle" TargetType="Button">
+				<Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource LightPrimary},
+                                                Dark={StaticResource DarkPrimary}}" />
+				<Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource LightSurface},
+                                                Dark={StaticResource DarkBackground}}" />
+				<Setter Property="CornerRadius" Value="14" />
+				<Setter Property="Padding" Value="20,13" />
+				<Setter Property="FontSize" Value="14" />
+				<Setter Property="FontAttributes" Value="Bold" />
+				<Setter Property="MinimumHeightRequest" Value="48" />
+			</Style>
+
+			<!-- ESTILO 6: BOTÓN SECUNDARIO -->
+			<Style x:Key="SecondaryButtonStyle" TargetType="Button">
+				<Setter Property="BackgroundColor" Value="Transparent" />
+				<Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource LightPrimary},
+                                                Dark={StaticResource DarkPrimary}}" />
+				<Setter Property="BorderColor"
+                        Value="{AppThemeBinding Light={StaticResource LightPrimary},
+                                                Dark={StaticResource DarkPrimary}}" />
+				<Setter Property="BorderWidth" Value="1.5" />
+				<Setter Property="CornerRadius" Value="14" />
+				<Setter Property="Padding" Value="18,12" />
+				<Setter Property="FontSize" Value="14" />
+				<Setter Property="MinimumHeightRequest" Value="46" />
+			</Style>
+
+			<!-- ESTILO 7: CAMPOS DE TEXTO -->
+			<Style x:Key="StandardEntryStyle" TargetType="Entry">
+				<Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource LightSurface},
+                                                Dark={StaticResource DarkSurface}}" />
+				<Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource LightText},
+                                                Dark={StaticResource DarkText}}" />
+				<Setter Property="PlaceholderColor"
+                        Value="{AppThemeBinding Light={StaticResource LightSecondaryText},
+                                                Dark={StaticResource DarkSecondaryText}}" />
+				<Setter Property="FontSize" Value="14" />
+				<Setter Property="HeightRequest" Value="50" />
+				<Setter Property="Margin" Value="0,4" />
+			</Style>
+
+		</ResourceDictionary>
+	</Application.Resources>
+</Application>
